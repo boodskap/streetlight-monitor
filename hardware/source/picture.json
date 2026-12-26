@@ -1,0 +1,319 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "mount": "blue",
+  "tray": "teal",
+  "bridge": "orange",
+  "light_board": "board",
+  "window": "#cfe6f2",
+  "gland": "dark",
+  "lead": "black",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "heat_switch": "cream",
+  "spacers": "white",
+  "wire_sleeve": "white"
+ },
+ "cutaway": {
+  "cut": [
+   "hood",
+   "base",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "tray",
+   "mount",
+   "panel",
+   "bridge",
+   "window"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   -0.35,
+   -1,
+   0.12
+  ],
+  "scene": [
+   {
+    "name": "pole",
+    "cylinder": [
+     38,
+     420
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     98.5,
+     -80
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "band",
+    "box": [
+     84,
+     1,
+     13
+    ],
+    "at": [
+     0,
+     52.4,
+     26
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "band_low",
+    "box": [
+     84,
+     1,
+     13
+    ],
+    "at": [
+     0,
+     52.4,
+     -100
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "ring",
+    "cylinder": [
+     39,
+     13
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     98.5,
+     26
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "ring_low",
+    "cylinder": [
+     39,
+     13
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     98.5,
+     -100
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "lead_down",
+    "cylinder": [
+     2,
+     90
+    ],
+    "axis": "z",
+    "at": [
+     14,
+     0,
+     -118
+    ],
+    "look": "black"
+   },
+   {
+    "name": "clamp",
+    "box": [
+     32,
+     22,
+     44
+    ],
+    "at": [
+     14,
+     0,
+     -185
+    ],
+    "look": "#2f6db0"
+   },
+   {
+    "name": "lamp_wire",
+    "cylinder": [
+     4,
+     120
+    ],
+    "axis": "x",
+    "at": [
+     14,
+     0,
+     -193
+    ],
+    "look": "#8a5a2b"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the reports"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "light_board": [
+    "Light sensor",
+    "looks down, sees day or night"
+   ],
+   "window": [
+    "Clear window",
+    "stays dry and clean",
+    "l"
+   ],
+   "mount": [
+    "Pole mount",
+    "one solid print"
+   ],
+   "gland": [
+    "Cable gland",
+    "holds the lead",
+    "r"
+   ],
+   "band_low": [
+    "Two steel bands",
+    "always both, or four screws"
+   ],
+   "pole": [
+    "Lamp post",
+    "from 48 mm thick"
+   ],
+   "clamp": [
+    "Current clamp",
+    "goes in a closed box",
+    "r"
+   ],
+   "lamp_wire": [
+    "The lamp's live wire",
+    "insulated, one wire only",
+    "l"
+   ]
+  }
+ },
+ "exploded": {
+  "view": [
+   0.5,
+   -1,
+   0.35
+  ],
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "bridge",
+   "light_board",
+   "window",
+   "mount",
+   [
+    "gland",
+    "lead"
+   ]
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm",
+    "r"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed",
+    "l"
+   ],
+   "spacers": [
+    "Spacers, wire sleeve",
+    "printed, air gap for cooling",
+    "r"
+   ],
+   "hood": [
+    "Hood",
+    "printed",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed",
+    "l"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected",
+    "l"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C",
+    "r"
+   ],
+   "base": [
+    "Base",
+    "printed",
+    "l"
+   ],
+   "bridge": [
+    "Bridge",
+    "printed, holds the light sensor",
+    "r"
+   ],
+   "light_board": [
+    "Light sensor",
+    "GY-302 with BH1750",
+    "l"
+   ],
+   "window": [
+    "Clear window",
+    "acrylic disc, 16 × 2 mm",
+    "r"
+   ],
+   "mount": [
+    "Pole mount",
+    "printed solid",
+    "l"
+   ],
+   "gland": [
+    "Cable gland",
+    "PG7, with its nut",
+    "r"
+   ],
+   "lead": [
+    "Clamp's lead",
+    "from the SCT-013-005",
+    "r"
+   ]
+  }
+ }
+}

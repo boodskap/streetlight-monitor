@@ -1,0 +1,91 @@
+partdown 3
+part "Pole mount" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG", warning "Weaker than ASA on a hot day, and not tested"
+
+  // why: metal close behind the antenna spoils its range. With 30 mm here, the antenna in the
+  // hood's far wall is about 85 mm from the post, near a quarter of the radio's 347 mm wave.
+  param gap = 30 mm in 15..50 mm "From the post plate to the case"
+  param shelf_t = 17 mm in 16..22 mm "Shelf thickness"
+  param pocket_d = 10.5 mm in 9..12 mm "Depth of the pocket"
+  param plate_t = 11 mm in 6..12 mm "Post plate thickness"
+  param plate_w = 92 mm in 88..120 mm "Post plate width"
+  param plate_h = 122 mm in 122..160 mm "Post plate height"
+  param rise = 38 mm in 38..60 mm "Plate above the shelf, for the upper band"
+  param wedge = 14 mm in 4..18 mm "Corner between shelf and plate"
+  param nose = 26 mm in 4..40 mm "Depth of the cheeks at the front"
+  param gland_d = 12.9 mm in 12..16 mm "Hole for the gland's thread"
+  let eye_x = -6.4 mm
+  let gland_x = 14 mm
+  let front_y = -base.width / 2
+  let plate_y = base.width / 2 + gap
+  let back_y = plate_y + plate_t
+
+  // Shelf that the case stands on
+  sketch shelf_plan on xy { outline = rect(base.length, back_y - front_y, center: [0, (back_y + front_y) / 2], corner: [8 mm, 8 mm, 0, 0]) }
+  shelf = extrude(shelf_plan, shelf_t, down: true)
+  // Plate that goes against the post
+  sketch plate_plan on xz(-back_y) { outline = rect(plate_w, plate_h + rise, center: [0, (rise - plate_h) / 2], corner: 6 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Fills the corner, so that the shelf does not tear off the plate
+  sketch wedge_plan on yz(-base.length / 2) { corner_fill = polygon([[plate_y + 1 mm, -1 mm], [plate_y + 1 mm, wedge], [plate_y, wedge], [plate_y - wedge, 0], [plate_y - wedge, -1 mm]]) }
+  corner_fill = extrude(wedge_plan, base.length)
+  // Two cheeks carry the shelf
+  sketch cheek_plan on yz(26 mm) { cheek = polygon([[plate_y + 1 mm, -shelf_t + 1 mm], [plate_y + 1 mm, -78 mm], [plate_y - 4 mm, -78 mm], [front_y + 4 mm, -shelf_t - nose], [front_y + 4 mm, -shelf_t + 1 mm]]) }
+  cheek = extrude(cheek_plan, 9.5 mm)
+  other_cheek = mirror(cheek, across: yz)
+
+  // Shallow channel, so that the plate sits firmly on a round pipe of 48 mm or more
+  sketch channel_plan on plate.start { channel = rect(24 mm, plate_h + rise + 2 mm, center: [0, (rise - plate_h) / 2]) }
+  channel = cut(channel_plan, depth: 3.5 mm)
+
+  // Room under the case for the light sensor and the lead's gland. The case's base closes it
+  sketch pocket_plan on xy { pocket = rect(43.4 mm, 26.4 mm, center: [5.4 mm, 0], corner: 2 mm) }
+  pocket = cut(pocket_plan, depth: 6 mm)
+  // why: only the light sensor's side is deep. A thick floor round the gland stands a hard tug on the lead
+  sketch deep_plan on xy { deep = rect(23.2 mm, 26.4 mm, center: [-4.6 mm, 0], corner: [2 mm, 0, 0, 2 mm]) }
+  light_pocket = cut(deep_plan, depth: pocket_d)
+  // Window toward the ground: a clear disc lies on a ledge, glued in from above.
+  // why: looking down, it stays dry and clean, and the lamp above does not shine into it
+  sketch disc_plan on xy(-pocket_d) { recess = circle(d: 16.6 mm, center: [eye_x, 0]) }
+  disc_seat = cut(disc_plan, depth: 2 mm)
+  frame under = place(origin: [0, 0, -shelf_t], z: [0, 0, -1], x: [1, 0, 0])
+  eye = hole(under, at: [[eye_x, 0]], d: 11 mm, countersink_d: 14 mm)
+  // Pilots for the two screws of the bridge that holds the light sensor
+  sketch bridge_pilots_plan on xy(-pocket_d) { pilots = repeat(circle(d: 2.1 mm), at: [[eye_x, 10.4 mm], [eye_x, -10.4 mm]]) }
+  bridge_pilots = cut(bridge_pilots_plan, depth: 5.5 mm)
+  // Gland for the clamp's lead, with its nut sunk into the floor so that a short thread reaches it
+  sketch nut_plan on xy { room = circle(d: 22 mm, center: [gland_x, 0]) }
+  nut_room = cut(nut_plan, depth: shelf_t - 5.2 mm)
+  sketch gland_plan on xy { hole = circle(d: gland_d, center: [gland_x, 0]) }
+  gland_hole = cut(gland_plan)
+  // why: a rib beside the gland, because a hard tug on the lead bends the floor there. It runs upward in the print
+  sketch rib_plan on xz(-plate_y - 1 mm) { rib = rect(3.2 mm, 6 mm, center: [2.7 mm, -shelf_t - 2 mm]) }
+  rib = extrude(rib_plan, plate_y + 1 mm - front_y)
+  // Lets damp air out
+  weep_hole = hole(shelf.end, at: [[-1.2 mm, 11.6 mm, -shelf_t]], d: 2 mm)
+
+  // STANDARD MOUNT: M2.5 x 20 mm screws come up through the shelf into the case's base. Their heads sit
+  // below the pocket's floor
+  frame heads = place(origin: [0, 0, -14 mm], z: [0, 0, -1], x: [1, 0, 0])
+  mount = hole(heads, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, countersink_d: 5.8 mm)
+  // Eases the corners where the load runs from the cheeks into the plate
+  cheek_roots = fillet(edges(plate.end + shelf.bottom, cheek.sides + cheek.start + cheek.end + other_cheek, concave), 3 mm)
+  // Four screws of 5 mm, for a wall or a flat steel post
+  screws = hole(plate.end, at: [[-17 mm, plate_y, -26 mm], [17 mm, plate_y, -26 mm], [-17 mm, plate_y, -99 mm], [17 mm, plate_y, -99 mm]], d: 5.5 mm)
+  // Or two steel bands up to 13 mm wide around the post, one above the shelf and one below the cheeks
+  sketch band_plan on xz(-plate_y) { bands = repeat(rect(3.5 mm, 14 mm, corner: 1 mm), at: [[-40.5 mm, 26 mm], [40.5 mm, 26 mm], [-40.5 mm, -100 mm], [40.5 mm, -100 mm]]) }
+  bands = cut(band_plan)
+  // A screwdriver reaches the two back screws of the hood through these, before the bracket goes on the post
+  tool_holes = hole(plate.start, at: [[-26 mm, back_y, 6.75 mm], [26 mm, back_y, 6.75 mm]], d: 6.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame disc_foot = place(origin: [eye_x, 0, -pocket_d - 2 mm], z: [0, 0, 1])
+  frame bridge_foot = place(origin: [eye_x, 0, -pocket_d], z: [0, 0, 1])
+  frame gland_seat = place(origin: [gland_x, 0, -shelf_t], z: [0, 0, -1], x: [1, 0, 0])
+  frame post_face = place(origin: [0, back_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [22 mm, -40 mm])
+}

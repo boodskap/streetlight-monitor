@@ -1,0 +1,15 @@
+partdown 3
+part "Light sensor board" {
+  bought
+  designation "GY-302 with BH1750 light sensor, 18.5 x 13.9 mm"
+  mass 2 g
+  color "#2b5fa8"
+  // rough: outline from sellers' pages. The chip's place on the board is not confirmed, so the seat lets it slide
+  sketch plan on xy { outline = rect(18.5 mm, 13.9 mm) }
+  body = extrude(plan, 1.6 mm)
+  // Chip side looks down
+  sketch chip_plan on body.bottom { chip = rect(3 mm, 1.6 mm) }
+  chip = extrude(chip_plan, 0.8 mm)
+  // z = 0 is the floor of the mount's pocket. Foam of 3 mm lies below, pressed to 2 mm
+  frame foot = place(origin: [0, 0, -2 mm], z: [0, 0, 1])
+}

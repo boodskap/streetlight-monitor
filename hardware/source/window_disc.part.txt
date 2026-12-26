@@ -1,0 +1,10 @@
+partdown 3
+part "Clear window" {
+  bought
+  designation "Clear acrylic disc, 16 x 2 mm"
+  material "Acrylic" (density: 1180 kg/m3)
+  color "#cfe6f2"
+  sketch plan on xy { rim = circle(d: 16 mm) }
+  body = extrude(plan, 2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

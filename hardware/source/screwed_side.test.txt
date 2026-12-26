@@ -1,0 +1,81 @@
+{
+ "title": "Screwed, sideways",
+ "format": "5.159",
+ "target": 2,
+ "body": "mount",
+ "inputs": [
+  "mount.gap",
+  "mount.shelf_t",
+  "mount.pocket_d",
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1w70j4z2166136261;axis=z;parts=5gjkq,1,1 acm94,1,0 am6vv,1,1 ddtuj,1,1 ekkb6,1,1 f15ex,1,0 i603r,1,1 kyv7c,1,1 lqvqm,1,1 mjtdy,1,1 ojxsz,1,1 rvfg0,1,1 stak5,1,1 uojy0,5,0;5gjkq:contact=-46,46,-37,37 -23,64,-23,23 -122,38,3,38;am6vv:contact=-46,46,-15.7,2.8 -23,64,-6.9,6.9 -122,38,-9.3,-6.9;ddtuj:contact=-46,46,18.1,25.7 -23,64,-10.5,10.5 -122,38,9.8,13.8;ekkb6:contact=-46,46,-14.4,1.6 -23,64,-8,8 -122,38,-12.5,-10.5;i603r:contact=-46,46,11,32 -23,64,-11,11 -122,38,17.4,35.1;kyv7c:contact=-46,46,-10.4,-2.4 -23,64,-12.9,12.9 -122,38,-10.5,-1.9;lqvqm:contact=-46,46,12,16 -23,64,-2,2 -122,38,-74,-4;mjtdy:contact=-46,46,3,25 -23,64,-9.5,9.5 -122,38,-36,-7.8;ojxsz:contact=-46,46,-37,37 -23,64,-23,23 -122,38,0,9.3;rvfg0:contact=-46,46,-34.3,34.3 -23,64,-20.3,20.3 -122,38,9.3,17.4;stak5:contact=-46,46,-17.5,17.5 -23,64,-15,15 -122,38,9.8,14.8;mount.gap @ mount.gap:mm1:30 @ mount.gap=30;mount.shelf_t @ mount.shelf_t:mm1:17 @ mount.shelf_t=17;mount.pocket_d @ mount.pocket_d:mm1:10.5 @ mount.pocket_d=10.5;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;5gjkq:layout=3400,0,0,0,22.2,92,87,160;#=2kwm8o",
+  "strength": "formed=",
+  "answer": "source=d1w70j4z2166136261;axis=z;solid=2796821872;strength=4083418189;up=[0,0,1];asked=908580445;seconds=41",
+  "edges": "1azz6ft=x 0~0 -16.4~16.4 median min0:3.2 max1:-0.9,y 0~0 -17.4~17.4 median min2:-11 max:17.4,z 41.4~41.4 -12.5~0 near max:0 max:0|light_pocket flat [-1,0,0] from [7,8.49,-10.5] to [7,13.2,-6] 0t7z-o4ff-100-1cz0-@nfqx|eye hole [0,0,-1] from [-11.9,-5.5,-15.5] to [-0.9,5.5,-12.5] 0t7z-lpm3-86-@oivq|nut_room hole [0,0,-1] from [3,-11,-11.8] to [25,11,-6] 0t7z-lpm3-65-@pn64"
+ },
+ "partBox": [
+  [-46,-23,-122],
+  [46,64,38]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screws hole [0,1,0] from [-19.75,53,-28.75] to [-14.25,64,-23.25] 0t7z-c520-314-1jy2-eba2-@p8lg"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screws hole [0,1,0] from [14.25,53,-28.75] to [19.75,64,-23.25] 0t7z-nsam-314-tnwv-3449-@qtuz"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "screws hole [0,1,0] from [-19.75,53,-101.75] to [-14.25,64,-96.25] 0t7z-lbb2-314-3449-tnwv-@pldu"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "screws hole [0,1,0] from [14.25,53,-101.75] to [19.75,64,-96.25] 0t7z-em1k-314-eba2-1jy2-@nujd"
+   ]
+  },
+  {
+   "name": "Post left",
+   "faces": [
+    "shelf flat [0,1,0] from [-46,64,-122] to [-12,64,38] 0t7z-m3x4-96-y7zy-@iqia"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Post right",
+   "faces": [
+    "shelf flat [0,1,0] from [12,64,-122] to [46,64,38] 0t7z-s0yb-96-ovqz-@iqia"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "mount hole [0,0,-1] from [-16.4,-17.4,-12.5] to [-13.6,-14.6,0] 0t7z-f0ke-314-x10l-ll88-@4njq",
+    "mount hole [0,0,-1] from [-16.4,14.6,-12.5] to [-13.6,17.4,0] 0t7z-uky2-314-bbxg-5p57-@fg5r",
+    "mount hole [0,0,-1] from [13.6,-17.4,-12.5] to [16.4,-14.6,0] 0t7z-s3sa-314-ll88-x10l-@6ze5",
+    "mount hole [0,0,-1] from [13.6,14.6,-12.5] to [16.4,17.4,0] 0t7z-vgla-314-5p57-bbxg-@14yg"
+   ],
+   "through": [0,0,"41.4 mm"],
+   "force": ["100 N",0,0],
+   "supports": false
+  }
+ ]
+}

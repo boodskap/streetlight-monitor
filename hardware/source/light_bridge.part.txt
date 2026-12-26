@@ -1,0 +1,20 @@
+partdown 3
+part "Light sensor bridge" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // z = 0 is the floor of the mount's pocket
+  param width = 8 mm in 7..10 mm "Width"
+  param board_top = 3.6 mm in 3..4.5 mm "Back of the light sensor's board"
+  let top = board_top + 5 mm
+  // Two legs beside the board, a beam over it, and a foot that presses its middle. Solder joints fit beside the foot
+  sketch side_view on yz(-width / 2) {
+    profile = polygon([[-12.9 mm, 0], [-7.3 mm, 0], [-7.3 mm, board_top + 2.4 mm], [-3 mm, board_top + 2.4 mm], [-3 mm, board_top], [3 mm, board_top], [3 mm, board_top + 2.4 mm], [7.3 mm, board_top + 2.4 mm], [7.3 mm, 0], [12.9 mm, 0], [12.9 mm, top], [-12.9 mm, top]])
+  }
+  body = extrude(side_view, width)
+  frame above = place(origin: [0, 0, top], z: [0, 0, 1])
+  screws = hole(above, at: [[0, 10.4 mm], [0, -10.4 mm]], d: 2.8 mm, countersink_d: 5.4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-width / 2, 0, 0], z: [-1, 0, 0])
+}
