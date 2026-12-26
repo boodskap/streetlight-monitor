@@ -180,6 +180,8 @@ The board replaces the wiring above. The radio boards, the clamp and the light s
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/streetlight_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What it adds to the hand wiring:** a transistor that keeps a reversed battery away from the XIAO, two small capacitors at the supplies, and a protection chip (U3) right at the clamp's plug. That chip is meant to take static and the spikes that distant lightning puts on the lead. It does not help against a direct or near strike. D0 is not joined to the radio board here, so **the XIAO's D0 pin stays uncut**.
 
 | Plug | Socket on the board | What goes there |
